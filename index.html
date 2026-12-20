@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16a34a">
-<link rel="manifest" href="./manifest.json">
+<link rel="manifest" href="/despensa/manifest.json">
 <meta name="theme-color" content="#060b1a">      
 <meta name="description"
       content="Aplicação para acompanhar uma lista de compras, 
@@ -1574,12 +1574,22 @@ renderReferenceTable();
 updateSuggestion('add');
 render();
 </script>
+      
 <script>
 if ("serviceWorker" in navigator) {
-  navigator.serviceWorker.register("/compras-de-supermercado/sw.js", {
-    scope: "/compras-de-supermercado/"
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/despesa/sw.js", {
+      scope: "/despesa/"
+    })
+    .then(() => {
+      console.log("Service Worker registrado com sucesso!");
+    })
+    .catch((error) => {
+      console.error("Erro no Service Worker:", error);
+    });
   });
 }
 </script>
+
 </body>
 </html>
