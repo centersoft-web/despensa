@@ -1578,8 +1578,8 @@ render();
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("/despesa/sw.js", {
-      scope: "/despesa/"
+    navigator.serviceWorker.register("/despensa/sw.js", {
+      scope: "/despensa/"
     })
     .then(() => {
       console.log("Service Worker registrado com sucesso!");
